@@ -1,0 +1,74 @@
+﻿@model IEnumerable<RaceDay.MVC.ViewModels.EventViewModel>
+@{
+    ViewData["Title"] = "Upcoming Events";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show shadow-sm mt-3">
+        <i class="fa-solid fa-circle-check me-2"></i> @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- Sporty Hero Banner -->
+<div class="p-5 mb-5 rounded-3 text-white shadow" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?q=80&w=2000&auto=format&fit=crop') center/cover;">
+    <div class="container-fluid py-5">
+        <h1 class="display-4 fw-bold text-warning">Find Your Next Race</h1>
+        <p class="col-md-8 fs-4">Browse and enter South Africa's best road running, walking, and cycling events.</p>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold text-dark">Race Calendar</h2>
+        <div class="mx-auto bg-primary" style="height: 4px; width: 60px; border-radius: 2px;"></div>
+    </div>
+
+    <div class="row g-4">
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center text-muted py-5">
+                <h4>No events available right now.</h4>
+            </div>
+        }
+        else
+        {
+            @foreach (var ev in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        @if (!string.IsNullOrEmpty(ev.BannerURL))
+                        {
+                            <img src="@ev.BannerURL" class="card-img-top" style="height: 200px; object-fit: cover; border-top-left-radius: var(--bs-card-border-radius); border-top-right-radius: var(--bs-card-border-radius);" alt="@ev.EventName">
+                        }
+                        else
+                        {
+                            <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px; border-top-left-radius: var(--bs-card-border-radius); border-top-right-radius: var(--bs-card-border-radius);">
+                                <i class="fa-solid fa-image fa-3x opacity-50"></i>
+                            </div>
+                        }
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-3">@ev.EventName</h5>
+                            
+                            <div class="d-flex align-items-center mb-2 text-muted">
+                                <i class="fa-regular fa-calendar text-primary" style="width: 25px;"></i>
+                                <span>@ev.EventDate.ToString("dd MMMM yyyy")</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-2 text-muted">
+                                <i class="fa-solid fa-location-dot text-primary" style="width: 25px;"></i>
+                                <span>@ev.Location</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-4 text-muted">
+                                <i class="fa-solid fa-route text-primary" style="width: 25px;"></i>
+                                <span>@ev.Distance</span>
+                            </div>
+
+                            <a asp-action="Details" asp-route-id="@ev.EventID" class="btn btn-primary w-100 fw-bold">Enter Event</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

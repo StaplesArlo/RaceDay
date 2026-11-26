@@ -1,0 +1,38 @@
+﻿@model IEnumerable<RaceDay.MVC.ViewModels.ResultViewModel>
+@{
+    ViewData["Title"] = "My Results";
+}
+
+<h2 class="mb-4 mt-3">My Race Results</h2>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Finish Time</th>
+                    <th>Position</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="5" class="text-center text-muted py-4">No results recorded yet.</td></tr>
+                }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@item.EventName</td>
+                        <td>@item.EventDate.ToString("dd MMM yyyy")</td>
+                        <td>@item.CategoryName</td>
+                        <td class="text-primary fw-bold"><i class="fa-regular fa-clock"></i> @item.FinishTime.ToString("hh\\:mm\\:ss")</td>
+                        <td>@item.FinishingPosition</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

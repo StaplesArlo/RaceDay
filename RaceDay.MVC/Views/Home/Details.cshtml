@@ -1,0 +1,63 @@
+﻿@model RaceDay.MVC.ViewModels.EventViewModel
+@{
+    ViewData["Title"] = Model.EventName;
+    var isParticipant = Context.Session.GetInt32("Role") == 2;
+}
+
+<div class="card shadow-lg border-0 mt-4 mb-5">
+    @if (!string.IsNullOrEmpty(Model.BannerURL))
+    {
+        <img src="@Model.BannerURL" class="card-img-top" alt="@Model.EventName" style="max-height: 350px; object-fit: cover;">
+    }
+    
+    <div class="card-header bg-dark text-white py-3">
+        <h2 class="mb-0">@Model.EventName</h2>
+    </div>
+    <div class="card-body p-4">
+        <div class="row">
+            <div class="col-md-8">
+                <p class="lead text-muted">@Model.Description</p>
+                <hr />
+                <p><i class="fa-regular fa-calendar text-primary"></i> <strong>Date:</strong> @Model.EventDate.ToString("dd MMMM yyyy")</p>
+                <p><i class="fa-solid fa-location-dot text-primary"></i> <strong>Location:</strong> @Model.Location</p>
+                <p><i class="fa-solid fa-route text-primary"></i> <strong>Distance:</strong> @Model.Distance</p>
+            </div>
+            
+            <div class="col-md-4 border-start">
+                <h4 class="mb-3">Available Categories</h4>
+                @if (Model.Categories != null && Model.Categories.Any())
+                {
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <div class="card mb-2 shadow-sm border-0 bg-light">
+                            <div class="card-body p-3">
+                                <h5 class="card-title mb-1 fw-bold">@cat.CategoryName</h5>
+                                <p class="card-text small text-muted mb-2">@cat.Description</p>
+                                
+                                @if (isParticipant)
+                                {
+                                    <form asp-controller="Participant" asp-action="Enrol" method="post">
+                                        <input type="hidden" name="eventId" value="@Model.EventID" />
+                                        <input type="hidden" name="categoryId" value="@cat.CategoryID" />
+                                        <button type="submit" class="btn btn-sm btn-success w-100 fw-bold">Enter Event</button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted fst-italic">No categories available yet.</p>
+                }
+                
+                @if (!isParticipant)
+                {
+                    <div class="alert alert-info mt-3">
+                        <i class="fa-solid fa-circle-info"></i> Log in as a Participant to enter this event.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

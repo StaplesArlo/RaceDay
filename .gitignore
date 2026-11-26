@@ -1,0 +1,231 @@
+# ============================================================
+# RaceDay – PROG6212 .gitignore
+# Covers: ASP.NET Core, Visual Studio, Rider, VS Code,
+#         SQL Server, Docker, Azure, OS files
+# ============================================================
+
+# ------------------------------------------------------------
+# .NET / ASP.NET Core build output
+# ------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]ib/
+[Ll]ogs/
+[Pp]ackages/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+*.cache
+*.tlog
+*.log
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.ilk
+*.trx
+*.coverage
+*.coveragexml
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Oo]bj/
+[Ll]og/
+
+# ------------------------------------------------------------
+# Visual Studio / Rider / VS Code
+# ------------------------------------------------------------
+.vs/
+.vscode/
+.idea/
+*.rsuser
+*.sln.docstates
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# ------------------------------------------------------------
+# NuGet
+# ------------------------------------------------------------
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ------------------------------------------------------------
+# SQL Server / Local DB files
+# ------------------------------------------------------------
+*.mdf
+*.ldf
+*.ndf
+*.sql.bak
+*.bak
+*.trn
+*.schemaview
+*.dbml
+*.dbproj.user
+*.dbproj.schemaview
+*.jfm
+*.sqlproj.user
+*.sqlproj.schemaview
+*.sqlproj.schemaview
+
+# ------------------------------------------------------------
+# Entity Framework Core (do NOT ignore migrations!)
+# ------------------------------------------------------------
+# Migrations ARE committed — they are part of the source.
+# This section intentionally left empty so migrations stay tracked.
+# ------------------------------------------------------------
+
+# ------------------------------------------------------------
+# Environment / secrets
+# ------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+appsettings.*.local.json
+appsettings.Production.json
+secrets.json
+*.secret
+*.secrets
+*.key
+*.pem
+*.pfx
+*.p12
+local.settings.json
+
+# ------------------------------------------------------------
+# Docker
+# ------------------------------------------------------------
+docker-compose.override.yml
+*.dockerignore.backup
+
+# ------------------------------------------------------------
+# Azure
+# ------------------------------------------------------------
+.azure/
+azureProfile.json
+*.azureauth
+*.azureconfig
+ServiceDefinition.csdef.user
+ServiceConfiguration.*.cscfg
+ServiceConfiguration.*.cscfg.user
+PublishProfiles/
+*.pubxml
+*.pubxml.user
+*.publishproj
+
+# ------------------------------------------------------------
+# Logs and temporary files
+# ------------------------------------------------------------
+*.tmp
+*.temp
+*.swp
+*~
+*.bak
+*.orig
+*.rej
+*.log
+logs/
+*.log.*
+
+# ------------------------------------------------------------
+# Test results / coverage
+# ------------------------------------------------------------
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+nunit-results.xml
+coverage/
+coverage.*
+*.coverage
+*.coveragexml
+*.trx
+
+# ------------------------------------------------------------
+# OS files
+# ------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ------------------------------------------------------------
+# Node (for any front-end tooling you may add later)
+# ------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm
+.yarn/
+coverage/
+dist/
+build/
+
+# ------------------------------------------------------------
+# Miscellaneous
+# ------------------------------------------------------------
+*.swp
+*.swo
+*.map
+*.pid
+*.seed
+*.pid.lock
+pids/
+lib-cov/
+.nyc_output/
+
+
+!.gitkeep
+!README.md
+!.gitignore
+!docker-compose.yml
+!Dockerfile
+!.github/workflows/*.yml
+!docs/**
+!**/Migrations/**
+!appsettings.json
+!appsettings.Development.json

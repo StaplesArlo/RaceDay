@@ -1,0 +1,106 @@
+name: RaceDay — Build, Test, and Validate
+
+on:
+  push:
+    branches: [ main, master, part1, part2, part3 ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  # ============================================================
+  # JOB 1 — Part 1: Validate repository structure
+  # ============================================================
+  validate-structure:
+    name: Validate repository structure
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check /docs folder exists
+        run: |
+          if [ ! -d "docs" ]; then
+            echo "::error::The /docs folder is missing."
+            exit 1
+          fi
+          echo "✅ /docs folder found."
+
+      - name: Check ERD file exists
+        run: |
+          if [ ! -f "docs/RaceDay_ERD.png" ] && [ ! -f "docs/RaceDay_ERD.pdf" ]; then
+            echo "::error::ERD file is missing."
+            exit 1
+          fi
+          echo "✅ ERD file found."
+
+      - name: Check API Endpoint Plan exists
+        run: |
+          if [ ! -f "docs/API_Endpoint_Plan.md" ] && [ ! -f "docs/API_Endpoint_Plan.pdf" ]; then
+            echo "::error::API Endpoint Plan is missing."
+            exit 1
+          fi
+          echo "✅ API Endpoint Plan found."
+
+      - name: Check SQL script exists
+        run: |
+          if [ ! -f "docs/RaceDayDB.sql" ]; then
+            echo "::error::SQL script is missing."
+            exit 1
+          fi
+          echo "✅ SQL script found."
+
+      - name: Check README exists
+        run: |
+          if [ ! -f "README.md" ]; then
+            echo "::error::README.md is missing."
+            exit 1
+          fi
+          echo "✅ README.md found."
+
+      - name: Validate SQL script contains required statements
+        run: |
+          for keyword in "CREATE DATABASE" "CREATE TABLE" "PRIMARY KEY" "FOREIGN KEY" "INSERT INTO"; do
+            if ! grep -qi "$keyword" docs/RaceDayDB.sql; then
+              echo "::error::SQL script is missing keyword: $keyword"
+              exit 1
+            fi
+            echo "✅ Found: $keyword"
+          done
+
+  # ============================================================
+  # JOB 2 — Part 2: Build and test the API
+  # ============================================================
+  build-and-test:
+    name: Build and test API
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+          dotnet-quality: 'preview'
+
+      - name: Display .NET version
+        run: dotnet --version
+
+      - name: Restore dependencies
+        run: dotnet restore RaceDay.Tests/RaceDay.Tests.csproj
+
+      - name: Build
+        run: dotnet build RaceDay.Tests/RaceDay.Tests.csproj --no-restore --configuration Release
+
+      - name: Run unit tests
+        run: dotnet test RaceDay.Tests/RaceDay.Tests.csproj --no-build --configuration Release --verbosity normal
+
+      - name: Summary
+        run: |
+          echo "==================================================="
+          echo "🎉 All checks passed."
+          echo "Build successful. Tests successful."
+          echo "==================================================="

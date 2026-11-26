@@ -1,0 +1,69 @@
+﻿@model RaceDay.MVC.ViewModels.EventViewModel
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<div class="row justify-content-center mt-4 mb-5">
+    <div class="col-md-8">
+        <div class="card shadow border-0">
+            <div class="card-header bg-dark text-white py-3">
+                <h4 class="mb-0">Create New Event</h4>
+            </div>
+            <div class="card-body p-4">
+                <!-- Added asp-controller -->
+                <form asp-controller="Organiser" asp-action="CreateEvent" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="EventName" class="form-label fw-bold"></label>
+                        <input asp-for="EventName" class="form-control" required />
+                        <span asp-validation-for="EventName" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-bold"></label>
+                        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="EventDate" class="form-label fw-bold"></label>
+                            <input asp-for="EventDate" type="date" class="form-control" required />
+                            <span asp-validation-for="EventDate" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Distance" class="form-label fw-bold"></label>
+                            <input asp-for="Distance" class="form-control" required />
+                            <span asp-validation-for="Distance" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Location" class="form-label fw-bold"></label>
+                            <input asp-for="Location" class="form-control" required />
+                            <span asp-validation-for="Location" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="EventType" class="form-label fw-bold">Event Type</label>
+                            <select asp-for="EventType" class="form-select" asp-items="Html.GetEnumSelectList<EventType>()" required>
+                                <option value="">-- Select Event Type --</option>
+                            </select>
+                            <span asp-validation-for="EventType" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Event Banner Image</label>
+                        <input type="file" name="bannerUrl" class="form-control" accept="image/*" />
+                    </div>
+                    <div class="d-grid mt-2">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold">Create Event</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
